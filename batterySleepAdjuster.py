@@ -49,14 +49,14 @@ def adjustForBatterySleep(definedkey):
             newMemory = memorizeBatterySoC(definedkey, 1, newMemory)
             newMemory = memorizeBatterySoC(definedkey, 2, newMemory)
         else:
-            definedkey= recallBatterySoC(definedkey, 1, memoryData)
-            definedkey =recallBatterySoC(definedkey, 2, memoryData)
+            recallBatterySoC(definedkey, 1, memoryData)
+            recallBatterySoC(definedkey, 2, memoryData)
         # !! needs debugging !! memory data is never written!
         #if newMemory!=memoryData:
         
         saveMemoryFile(newMemory)
 
-        return definedkey
+        #return definedkey
         #else:
             #print("No sleep SoC value adjustment needed")
     except:
@@ -76,9 +76,6 @@ def memorizeBatterySoC(definedkey, batteryIndex, memoryData):
 
     return memoryData
 
-
-
-
 def recallBatterySoC(definedkey, bdcIdx, memoryData):
     #recall batterySoCs
     print("recalling Battery SoC")
@@ -89,10 +86,8 @@ def recallBatterySoC(definedkey, bdcIdx, memoryData):
     elif bdcIdx == 2:
         definedkey["bdc2_soc"] = int(memoryData[bdc2Section]["SoC"])
 
-    return definedkey
+    #return definedkey
     
-
-
 def saveMemoryFile(memoryData):
     with open(memoryFileName, 'w') as memoryFile:
       memoryData.write(memoryFile)

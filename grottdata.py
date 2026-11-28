@@ -484,7 +484,12 @@ def procdata(conf,data, rRCRcontrollers):
                 deviceid = definedkey["pvserial"]           
             else : 
                 deviceid = definedkey["datalogserial"]
-            
+
+        # adjust battery SoCs to last known value if Battery disconnects (definedkey is a mutable dict and will be changed by the module)
+        batterySleepAdjuster.adjustForBatterySleep(definedkey)
+
+
+
         jsonobj = {
                         "device" : deviceid,
                         "time" : jsondate, 
@@ -579,8 +584,7 @@ def procdata(conf,data, rRCRcontrollers):
 
         dashboardGenerator.generateDashboard(definedkey, deviceid, jsondate, conf.recorddict[layout], rRCRcontrollers)
 
-        # adjust battery SoCs to last known value if Battery disconnects (definedkey is a mutable dict and will be changed by the module)
-        definedkey = batterySleepAdjuster.adjustForBatterySleep(definedkey)
+        
 
         # process pvoutput if enabled
         if conf.pvoutput :      
