@@ -14,10 +14,14 @@ def initMemoryFile(fileName):
     defaultConfig[bdc1Section] = {}
     defaultConfig[bdc1Section]["everConnected"] = "no"
     defaultConfig[bdc1Section]["SoC"] = str(0)
+    defaultConfig[bdc1Section]["edischrtotal"] = str(0)
+    defaultConfig[bdc1Section]["echrtotal"] = str(0)
     
     defaultConfig[bdc2Section] = {}
     defaultConfig[bdc2Section]["everConnected"] = "no"
     defaultConfig[bdc2Section]["SoC"] = str(0)
+    defaultConfig[bdc2Section]["edischrtotal"] = str(0)
+    defaultConfig[bdc2Section]["echrtotal"] = str(0)
 
     with open(memoryFileName, 'w') as configFile:
         defaultConfig.write(configFile)
@@ -69,10 +73,14 @@ def memorizeBatterySoC(definedkey, batteryIndex, memoryData):
         bdcSoC = definedkey["bdc1_soc"]
         memoryData[bdc1Section]["everConnected"] = "yes"
         memoryData[bdc1Section]["SoC"] = str(bdcSoC)
+        memoryData[bdc1Section]["edischrtotal"] = str(definedkey["bdc1_edischrtotal"])
+        memoryData[bdc1Section]["echrtotal"] = str(definedkey["bdc1_echrtotal"])
     elif batteryIndex == 2:
         bdcSoC = definedkey["bdc2_soc"]
         memoryData[bdc2Section]["everConnected"] = "yes"
         memoryData[bdc2Section]["SoC"] = str(bdcSoC)
+        memoryData[bdc2Section]["edischrtotal"] = str(definedkey["bdc2_edischrtotal"])
+        memoryData[bdc2Section]["echrtotal"] = str(definedkey["bdc2_echrtotal"])
 
     return memoryData
 
@@ -80,11 +88,15 @@ def recallBatterySoC(definedkey, bdcIdx, memoryData):
     #recall batterySoCs
     print("recalling Battery SoC")
     memoryData = loadMemoryFile()
-
+    
     if bdcIdx == 1:
         definedkey["bdc1_soc"] = int(memoryData[bdc1Section]["SoC"])
+        definedkey["bdc1_edischrtotal"]= int(memoryData[bdc1Section]["edischrtotal"])
+        definedkey["bdc1_echrtotal"]= int(memoryData[bdc1Section]["echrtotal"])
     elif bdcIdx == 2:
         definedkey["bdc2_soc"] = int(memoryData[bdc2Section]["SoC"])
+        definedkey["bdc2_edischrtotal"]= int(memoryData[bdc1Section]["edischrtotal"])
+        definedkey["bdc2_echrtotal"]= int(memoryData[bdc1Section]["echrtotal"])
 
     #return definedkey
     
